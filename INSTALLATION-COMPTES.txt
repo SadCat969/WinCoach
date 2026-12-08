@@ -1,0 +1,54 @@
+WINCOACH v1.15 — ACTIVATION DES COMPTES CENTRALISÉS
+
+IMPORTANT
+Cette version ajoute l'écran de connexion et le mécanisme de synchronisation.
+Pour que la création de comptes et la synchronisation fonctionnent, il faut relier
+l'application à un projet Supabase et l'héberger sur une adresse HTTPS.
+La configuration Supabase n'est pas incluse : elle doit appartenir à votre organisation.
+
+ÉTAPE 1 — CRÉER LE PROJET
+1. Créez un compte sur https://supabase.com/
+2. Créez un nouveau projet Supabase.
+3. Dans Project Settings > API, relevez Project URL et la clé anon/public.
+4. Ouvrez supabase-config.js et remplacez :
+   - https://VOTRE-PROJET.supabase.co par votre Project URL
+   - REMPLACEZ_PAR_VOTRE_CLE_ANON_PUBLIQUE par votre clé anon/public
+N'utilisez jamais la clé service_role dans l'application.
+
+ÉTAPE 2 — CRÉER LA TABLE ET LES RÈGLES DE SÉCURITÉ
+Dans Supabase > SQL Editor, exécutez le contenu du fichier supabase-schema.sql.
+La table applique Row Level Security : chaque utilisateur ne peut lire et modifier
+que sa propre ligne de données.
+
+ÉTAPE 3 — CONFIGURER LES E-MAILS
+Dans Authentication > URL Configuration, définissez l'URL de votre application
+comme Site URL et ajoutez-la aux Redirect URLs.
+Configurez les e-mails de confirmation selon la politique de votre organisation.
+Par défaut, Supabase peut demander la confirmation de l'adresse avant connexion.
+
+ÉTAPE 4 — HÉBERGER
+Publiez le contenu du dossier wincoach-v1 sur un hébergement HTTPS (par exemple
+un hébergement web de votre entreprise). N'ouvrez pas index.html directement
+depuis le disque : l'authentification nécessite HTTPS ou localhost.
+
+ÉTAPE 5 — PREMIÈRE CONNEXION
+Ouvrez l'adresse HTTPS, créez un compte avec votre e-mail et un mot de passe
+d'au moins 8 caractères. Les dossiers locaux existants sont importés dans le
+premier compte qui crée son espace cloud vide sur cet appareil.
+Les dossiers ensuite créés ou modifiés sont synchronisés avec ce compte.
+
+LIMITES À CONNAÎTRE
+- Les dossiers pharmacies sont synchronisés dans la base Supabase.
+- Les PDF intégrés à l'application restent des ressources statiques de l'hébergement.
+- Les documents PDF personnalisés ajoutés via la bibliothèque locale et les
+  préférences de documents masqués ne sont pas encore synchronisés entre appareils.
+- Les données sont séparées par compte, pas encore partagées entre collaborateurs.
+- Prévoir sauvegardes de la base, politique de conservation et validation sécurité
+  avant tout déploiement professionnel.
+- Les signatures et données de pharmacies sont des informations sensibles :
+  limiter les accès, sécuriser le projet et vérifier les obligations applicables.
+
+DÉPANNAGE
+Si l'écran indique une configuration Supabase manquante, vérifiez supabase-config.js.
+Si une erreur de table apparaît, vérifiez que supabase-schema.sql a bien été exécuté.
+Si la confirmation e-mail est activée, confirmez l'adresse avant de vous connecter.
