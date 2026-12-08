@@ -120,7 +120,7 @@ function deleteProject(id){let p=db.projects.find(x=>x.id===id);if(!p)return;let
 function showModal(html){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`}function closeModal(){document.getElementById('modalRoot').innerHTML=''}function openProject(id){current=id;tab='detail';render()}
 applyTheme();
 (async()=>{if(!supabaseConfigured()){showAuth('Configuration Supabase manquante. Consultez INSTALLATION-COMPTES.txt pour activer les inscriptions et la synchronisation.');return}
-sb=window.supabase.createClient(window.WINCOACH_SUPABASE.url,window.WINCOACH_SUPABASE.anonKey);
+sb=window.supabase.createClient(window.WINCOACH_SUPABASE.url,window.WINCOACH_SUPABASE.anonKey,{auth:{storageKey:'wincoach_pc_auth_v1'}});
 const {data:{session}}=await sb.auth.getSession();authSession=session;
 if(session)await loadCloudData(false);else showAuth();
 sb.auth.onAuthStateChange(async(_event,session)=>{authSession=session;if(session&&!cloudReady)await loadCloudData(false);else if(!session){cloudReady=false;showAuth()}})
