@@ -1,9 +1,9 @@
-/* WinCoach PC — Service Worker v1.18
+/* WinCoach PC — Service Worker v1.19
  * Les données Supabase ne doivent JAMAIS être mises en cache.
  * Les pages HTML sont servies en priorité depuis le réseau afin que les
  * correctifs soient pris en compte sans vider manuellement le cache.
  */
-const CACHE_NAME = 'wincoach-static-v1.18';
+const CACHE_NAME = 'wincoach-static-v1.19';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
